@@ -1,0 +1,17 @@
+{
+	"name": "SaaS_OperationsDW",
+	"properties": {
+		"description": "Used to update info in Saas_OperationsDW.",
+		"linkedServiceName": {
+			"referenceName": "saas_OperationsDW",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "septemberbi",
+			"table": "SQLImports"
+		}
+	}
+}
