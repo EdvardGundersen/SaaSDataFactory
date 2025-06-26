@@ -4,20 +4,29 @@
 		"description": "Used for jobs only executing Sunday morning",
 		"activities": [
 			{
-				"name": "FindAllActive_Tenants",
-				"description": "Henter ut alle aktive tenants. ",
-				"type": "Lookup",
+				"name": "ProcessAllCubes",
+				"type": "Script",
 				"dependsOn": [],
 				"policy": {
-					"timeout": "0.00:10:00",
+					"timeout": "0.00:05:00",
 					"retry": 0,
 					"retryIntervalInSeconds": 30,
 					"secureOutput": false,
 					"secureInput": false
 				},
 				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "saas_OperationsDW",
+					"type": "LinkedServiceReference"
+				},
 				"typeProperties": {
-					"firstRowOnly": false
+					"scripts": [
+						{
+							"type": "Query",
+							"text": "\ndeclare @Ctl_Row_max int\ndeclare @Ctl_Row int = 1\n\nDeclare @processcube table (DatabaseName sysname not null, DataRow int identity(1,1))\ninsert into @processcube (DatabaseName)\nselect Distinct concat('Seebrite',Tenant_ID) from tabular.vSee_Fact_Tasks_L9 \nset @Ctl_Row_max = @@ROWCOUNT\n\nwhile @Ctl_Row <= @Ctl_Row_max\nbegin\n\tdeclare @Dbname sysname\n\tselect @Dbname = databasename from @processcube where DataRow = @Ctl_Row\n\texec september.spSept_ProcessAzureTabular @region = 'westeurope',@server='seeprodanalysis1', @Database=@dbname \n\tset @Ctl_Row = @Ctl_Row + 1\nend\n"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
 				}
 			}
 		],
