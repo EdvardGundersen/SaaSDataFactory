@@ -1,0 +1,10 @@
+{
+	"name": "seeprod1",
+	"properties": {
+		"privateLinkResourceId": "/subscriptions/3085fe4f-184b-4d2b-942d-9aca7c65fefc/resourceGroups/Production/providers/Microsoft.Sql/servers/seeprod1",
+		"groupId": "sqlServer",
+		"fqdns": [
+			"seeprod1.database.windows.net"
+		]
+	}
+}

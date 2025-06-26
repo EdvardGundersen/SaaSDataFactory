@@ -1,0 +1,9 @@
+{
+	"name": "see-adf-saas",
+	"location": "norwayeast",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "8e63d7ca-abcb-469d-85a6-8d2e1462c72f",
+		"tenantId": "241fae37-60a0-4bca-9d29-061feb33ecb4"
+	}
+}
