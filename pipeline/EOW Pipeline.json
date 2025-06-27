@@ -28,10 +28,81 @@
 					],
 					"scriptBlockExecutionTimeout": "02:00:00"
 				}
+			},
+			{
+				"name": "Find_Active_Tenants",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select Distinct Tenant_ID from tabular.vSee_Fact_Tasks_L9 \r\n",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SaaS_OperationsDW",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "ProcessEachCube",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Find_Active_Tenants",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Find_Active_Tenants').output.value",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "ExecuteProcessFull",
+							"type": "ExecutePipeline",
+							"dependsOn": [],
+							"policy": {
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"pipeline": {
+									"referenceName": "Svc_ProcessAzureTabluar_CTL",
+									"type": "PipelineReference"
+								},
+								"waitOnCompletion": true,
+								"parameters": {
+									"job_name": "All",
+									"Queuingtype": "All",
+									"Tenant_ID": {
+										"value": "@item().Tenant_ID",
+										"type": "Expression"
+									}
+								}
+							}
+						}
+					]
+				}
 			}
 		],
 		"folder": {
-			"name": "EOW Jobs"
+			"name": "SOSS EOW Jobs"
 		},
 		"annotations": []
 	}
