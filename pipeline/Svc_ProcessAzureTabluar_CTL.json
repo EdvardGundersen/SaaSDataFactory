@@ -1,0 +1,61 @@
+{
+	"name": "Svc_ProcessAzureTabluar_CTL",
+	"properties": {
+		"description": "Used by many",
+		"activities": [
+			{
+				"name": "ProcessAzureTabular_CTL",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": []
+			}
+		],
+		"parameters": {
+			"region": {
+				"type": "string",
+				"defaultValue": "westeurope"
+			},
+			"server": {
+				"type": "string",
+				"defaultValue": "seeprodanalysis1"
+			},
+			"database": {
+				"type": "string"
+			},
+			"table": {
+				"type": "string"
+			},
+			"job_name": {
+				"type": "string"
+			},
+			"Queuingtype": {
+				"type": "string"
+			},
+			"retryCount": {
+				"type": "int",
+				"defaultValue": 0
+			},
+			"WaitForComplete_Minutes": {
+				"type": "int",
+				"defaultValue": 0
+			},
+			"Fromdate": {
+				"type": "string"
+			},
+			"Todate": {
+				"type": "string"
+			}
+		},
+		"folder": {
+			"name": "SOSS Service Pipelines"
+		},
+		"annotations": []
+	}
+}
