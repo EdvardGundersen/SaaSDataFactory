@@ -127,7 +127,10 @@
 							"type": "String"
 						},
 						"Tenant_ID": {
-							"value": "",
+							"value": {
+								"value": "@pipeline().parameters.Tenant_ID",
+								"type": "Expression"
+							},
 							"type": "String"
 						},
 						"ToDate": {
@@ -185,6 +188,9 @@
 				"type": "string"
 			},
 			"Todate": {
+				"type": "string"
+			},
+			"Tenant_ID": {
 				"type": "string"
 			}
 		},
