@@ -80,15 +80,15 @@
 							"type": "Boolean"
 						},
 						"Partitions_ConcurrentProcess_limit": {
-							"value": "",
+							"value": "10",
 							"type": "Int32"
 						},
 						"Partitions_ConcurrentProcess_Maxlimit": {
-							"value": "",
+							"value": "10",
 							"type": "Int32"
 						},
 						"Partitions_ConcurrentProcess_WaitSeconds": {
-							"value": "",
+							"value": "30",
 							"type": "Int32"
 						},
 						"QueuingType": {
