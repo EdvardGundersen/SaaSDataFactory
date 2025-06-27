@@ -1,6 +1,7 @@
 {
-	"name": "EOW_SunDay_0600",
+	"name": "EveryNight_at_0001_UTC",
 	"properties": {
+		"description": "Used to prep cube for new date. ",
 		"annotations": [],
 		"runtimeState": "Started",
 		"pipelines": [
@@ -14,19 +15,16 @@
 		"type": "ScheduleTrigger",
 		"typeProperties": {
 			"recurrence": {
-				"frequency": "Week",
+				"frequency": "Day",
 				"interval": 1,
-				"startTime": "2025-06-26T11:31:00",
-				"timeZone": "W. Europe Standard Time",
+				"startTime": "2025-06-26T11:31:00Z",
+				"timeZone": "UTC",
 				"schedule": {
 					"minutes": [
-						0
+						1
 					],
 					"hours": [
-						6
-					],
-					"weekDays": [
-						"Sunday"
+						0
 					]
 				}
 			}
