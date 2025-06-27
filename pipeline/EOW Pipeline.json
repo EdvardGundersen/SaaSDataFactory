@@ -18,7 +18,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "select Distinct Tenant_ID from tabular.vSee_Fact_Tasks_L9 \r\n",
+						"sqlReaderQuery": "select Distinct concat('Seebrite',Tenant_ID) DatabaseName from tabular.vSee_Fact_Tasks_L9 where Tenant_ID is not null\n",
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
@@ -62,12 +62,12 @@
 								},
 								"waitOnCompletion": true,
 								"parameters": {
-									"job_name": "All",
-									"Queuingtype": "All",
-									"Tenant_ID": {
-										"value": "@item().Tenant_ID",
+									"database": {
+										"value": "@item().DatabaseName ",
 										"type": "Expression"
-									}
+									},
+									"job_name": "All",
+									"Queuingtype": "All"
 								}
 							}
 						}

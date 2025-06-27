@@ -120,17 +120,9 @@
 							"type": "String"
 						},
 						"table": {
-							"value": {
-								"value": "@pipeline().parameters.table",
-								"type": "Expression"
-							},
 							"type": "String"
 						},
 						"Tenant_ID": {
-							"value": {
-								"value": "@pipeline().parameters.Tenant_ID",
-								"type": "Expression"
-							},
 							"type": "String"
 						},
 						"ToDate": {
