@@ -25,7 +25,10 @@
 					},
 					"dataset": {
 						"referenceName": "SaaS_OperationsDW",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"schema": "tabular"
+						}
 					},
 					"firstRowOnly": false
 				}
