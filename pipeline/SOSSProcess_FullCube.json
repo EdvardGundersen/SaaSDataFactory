@@ -18,7 +18,10 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "select Distinct concat('Seebrite',Tenant_ID) DatabaseName from tabular.vSee_Fact_Tasks_L9 where Tenant_ID is not null\n",
+						"sqlReaderQuery": {
+							"value": "select Distinct concat('Seebrite',TenantID) DatabaseName from operations.TasksFact_L0 (nolock) where TenantID is not null",
+							"type": "Expression"
+						},
 						"queryTimeout": "02:00:00",
 						"isolationLevel": "ReadCommitted",
 						"partitionOption": "None"
@@ -27,8 +30,8 @@
 						"referenceName": "SaaS_OperationsDW",
 						"type": "DatasetReference",
 						"parameters": {
-							"schema": "tabular",
-							"table": "vSee_Fact_Tasks_L9 "
+							"schema": "september",
+							"table": "AzureTabularTables"
 						}
 					},
 					"firstRowOnly": false
@@ -37,8 +40,6 @@
 			{
 				"name": "ProcessEachCube",
 				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Find_Active_Tenants",
