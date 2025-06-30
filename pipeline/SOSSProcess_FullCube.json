@@ -1,5 +1,5 @@
 {
-	"name": "Date Reset Processing",
+	"name": "SOSSProcess_FullCube",
 	"properties": {
 		"description": "Used for jobs only executing Sunday morning",
 		"activities": [

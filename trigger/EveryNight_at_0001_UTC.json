@@ -7,7 +7,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "Date Reset Processing",
+					"referenceName": "SOSSProcess_FullCube",
 					"type": "PipelineReference"
 				}
 			}
