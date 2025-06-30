@@ -68,7 +68,7 @@
 										"type": "Expression"
 									},
 									"job_name": "All",
-									"Queuingtype": "All"
+									"Queuingtype": "DIRECT"
 								}
 							}
 						}
