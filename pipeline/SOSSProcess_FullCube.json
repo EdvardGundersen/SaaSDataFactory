@@ -27,7 +27,8 @@
 						"referenceName": "SaaS_OperationsDW",
 						"type": "DatasetReference",
 						"parameters": {
-							"schema": "tabular"
+							"schema": "tabular",
+							"table": "vSee_Fact_Tasks_L9 "
 						}
 					},
 					"firstRowOnly": false
