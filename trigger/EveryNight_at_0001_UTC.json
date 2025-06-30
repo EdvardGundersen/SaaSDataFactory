@@ -7,7 +7,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "EOW Pipeline",
+					"referenceName": "Date Reset Processing",
 					"type": "PipelineReference"
 				}
 			}
