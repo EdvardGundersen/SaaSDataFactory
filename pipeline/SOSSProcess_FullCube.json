@@ -37,6 +37,8 @@
 			{
 				"name": "ProcessEachCube",
 				"type": "ForEach",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "Find_Active_Tenants",
