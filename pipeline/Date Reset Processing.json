@@ -1,5 +1,5 @@
 {
-	"name": "EOW Pipeline",
+	"name": "Date Reset Processing",
 	"properties": {
 		"description": "Used for jobs only executing Sunday morning",
 		"activities": [
