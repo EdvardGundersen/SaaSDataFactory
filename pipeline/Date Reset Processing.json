@@ -20,6 +20,7 @@
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": "select Distinct concat('Seebrite',Tenant_ID) DatabaseName from tabular.vSee_Fact_Tasks_L9 where Tenant_ID is not null\n",
 						"queryTimeout": "02:00:00",
+						"isolationLevel": "ReadCommitted",
 						"partitionOption": "None"
 					},
 					"dataset": {
