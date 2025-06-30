@@ -1,0 +1,42 @@
+{
+	"name": "EGtest",
+	"properties": {
+		"activities": [
+			{
+				"name": "Lookup1",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "select Distinct concat('Seebrite',Tenant_ID) DatabaseName from tabular.vSee_Fact_Tasks_L9 where Tenant_ID is not null",
+						"queryTimeout": "02:00:00",
+						"isolationLevel": "ReadCommitted",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "SaaS_OperationsDW",
+						"type": "DatasetReference",
+						"parameters": {
+							"schema": "septemberbi",
+							"table": "SQLImports"
+						}
+					},
+					"firstRowOnly": false
+				}
+			}
+		],
+		"folder": {
+			"name": "SOSS EOW Jobs"
+		},
+		"annotations": []
+	}
+}
