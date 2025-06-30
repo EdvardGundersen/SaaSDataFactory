@@ -6,12 +6,20 @@
 			"referenceName": "saas_OperationsDW",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"schema": {
+				"type": "string"
+			},
+			"table": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "AzureSqlTable",
 		"schema": [],
 		"typeProperties": {
-			"schema": "septemberbi",
-			"table": "SQLImports"
+			"schema": "@dataset().schema",
+			"table": "@dataset().table"
 		}
 	}
 }

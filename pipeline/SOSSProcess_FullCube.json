@@ -1,7 +1,7 @@
 {
 	"name": "SOSSProcess_FullCube",
 	"properties": {
-		"description": "Used for jobs only executing Sunday morning",
+		"description": "This jobs reprocess all SOSS cubes. ",
 		"activities": [
 			{
 				"name": "Find_Active_Tenants",
