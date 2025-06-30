@@ -47,7 +47,7 @@
 							"type": "String"
 						},
 						"frequency": {
-							"value": "",
+							"value": null,
 							"type": "Int32"
 						},
 						"FromDate": {
@@ -55,10 +55,10 @@
 								"value": "@pipeline().parameters.Fromdate",
 								"type": "Expression"
 							},
-							"type": "DateTime"
+							"type": "String"
 						},
 						"intervaltype": {
-							"value": "",
+							"value": null,
 							"type": "String"
 						},
 						"Job_name": {
@@ -73,7 +73,7 @@
 								"value": "@pipeline().TriggerTime",
 								"type": "Expression"
 							},
-							"type": "DateTimeOffset"
+							"type": "Datetimeoffset"
 						},
 						"NoResultSet": {
 							"value": "true",
@@ -130,7 +130,7 @@
 								"value": "@pipeline().parameters.Todate",
 								"type": "Expression"
 							},
-							"type": "DateTime"
+							"type": "String"
 						},
 						"WaitForComplete_Minutes": {
 							"value": {
