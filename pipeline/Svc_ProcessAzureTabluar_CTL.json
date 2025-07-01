@@ -46,10 +46,6 @@
 							},
 							"type": "String"
 						},
-						"frequency": {
-							"value": null,
-							"type": "Int32"
-						},
 						"FromDate": {
 							"value": {
 								"value": "@pipeline().parameters.Fromdate",
