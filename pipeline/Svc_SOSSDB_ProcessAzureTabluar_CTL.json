@@ -101,13 +101,6 @@
 							},
 							"type": "String"
 						},
-						"retryCount": {
-							"value": {
-								"value": "@pipeline().parameters.retryCount",
-								"type": "Expression"
-							},
-							"type": "Int32"
-						},
 						"server": {
 							"value": {
 								"value": "@pipeline().parameters.server",
