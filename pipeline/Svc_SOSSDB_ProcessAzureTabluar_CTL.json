@@ -20,14 +20,14 @@
 					"storedProcedureParameters": {
 						"CorrelationID": {
 							"value": {
-								"value": "@pipeline()?.TriggeredByPipelineRunId",
+								"value": "@if(empty(pipeline()?.TriggeredByPipelineRunId), pipeline().RunId, pipeline()?.TriggeredByPipelineRunId)",
 								"type": "Expression"
 							},
 							"type": "Guid"
 						},
 						"CorrelationName": {
 							"value": {
-								"value": "@pipeline()?.TriggeredByPipelineName",
+								"value": "@if(empty(pipeline()?.TriggeredByPipelineName),pipeline().Pipeline, pipeline()?.TriggeredByPipelineName)",
 								"type": "Expression"
 							},
 							"type": "String"
