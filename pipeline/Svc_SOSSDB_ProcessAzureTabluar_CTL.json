@@ -1,5 +1,5 @@
 {
-	"name": "Svc_ProcessAzureTabluar_CTL",
+	"name": "Svc_SOSSDB_ProcessAzureTabluar_CTL",
 	"properties": {
 		"description": "Used by many",
 		"activities": [

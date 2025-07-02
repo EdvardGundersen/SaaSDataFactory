@@ -66,7 +66,7 @@
 							"userProperties": [],
 							"typeProperties": {
 								"pipeline": {
-									"referenceName": "Svc_ProcessAzureTabluar_CTL",
+									"referenceName": "Svc_SOSSDB_ProcessAzureTabluar_CTL",
 									"type": "PipelineReference"
 								},
 								"waitOnCompletion": true,
