@@ -1,0 +1,31 @@
+{
+	"name": "Azure Tabular Processor check",
+	"properties": {
+		"activities": [
+			{
+				"name": "spSept_AzureTabularProcessor_Check",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "september.spSept_AzureTabularProcessor_Check"
+				},
+				"linkedServiceName": {
+					"referenceName": "saas_OperationsDW",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"folder": {
+			"name": "SOSS overvåkning"
+		},
+		"annotations": []
+	}
+}
