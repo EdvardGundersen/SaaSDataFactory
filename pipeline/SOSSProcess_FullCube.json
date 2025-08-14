@@ -6,7 +6,14 @@
 			{
 				"name": "Find_Active_Tenants",
 				"type": "Lookup",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "Autorun_1",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.00:10:00",
 					"retry": 1,
@@ -81,6 +88,25 @@
 							}
 						}
 					]
+				}
+			},
+			{
+				"name": "Autorun_1",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "Svc_SOSSDB_GetExternalData_CTL",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"Shared_ID": "1"
+					}
 				}
 			}
 		],
