@@ -15,6 +15,74 @@
 					"secureInput": false
 				},
 				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[september].[spSept_SQLImport_GetExternalData_Ctl]",
+					"storedProcedureParameters": {
+						"CorrelationID": {
+							"value": {
+								"value": "@pipeline()?.TriggeredByPipelineRunId",
+								"type": "Expression"
+							},
+							"type": "Guid"
+						},
+						"CorrelationName": {
+							"value": {
+								"value": "@pipeline()?.TriggeredByPipelineName",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"Environment": {
+							"value": {
+								"value": "@pipeline().DataFactory",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"FromDate": {
+							"value": null,
+							"type": "DateTime"
+						},
+						"MessageObjectTime": {
+							"value": {
+								"value": "@pipeline().TriggerTime",
+								"type": "Expression"
+							},
+							"type": "DateTimeOffset"
+						},
+						"SQLIgnore_TableCheck": {
+							"value": null,
+							"type": "Boolean"
+						},
+						"SQLIgnoreAddon": {
+							"value": null,
+							"type": "Boolean"
+						},
+						"SQLImport_shared": {
+							"value": {
+								"value": "@pipeline().parameters.Shared_ID",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"SQLImportJobSet": {
+							"value": null,
+							"type": "String"
+						},
+						"SQLJobGUID": {
+							"value": null,
+							"type": "Guid"
+						},
+						"UpdateStorageInfo": {
+							"value": "true",
+							"type": "Boolean"
+						},
+						"UseTruncate": {
+							"value": null,
+							"type": "Boolean"
+						}
+					}
+				},
 				"linkedServiceName": {
 					"referenceName": "saas_OperationsDW",
 					"type": "LinkedServiceReference"
