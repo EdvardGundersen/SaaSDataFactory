@@ -83,7 +83,8 @@
 										"type": "Expression"
 									},
 									"job_name": "All",
-									"Queuingtype": "DIRECT"
+									"Queuingtype": "All",
+									"retryCount": 1
 								}
 							}
 						}
