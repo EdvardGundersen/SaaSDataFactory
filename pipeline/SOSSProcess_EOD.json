@@ -84,7 +84,10 @@
 									},
 									"job_name": "All",
 									"Queuingtype": "All",
-									"retryCount": 1
+									"retryCount": 1,
+									"Partitions_ConcurrentProcess_limit": 1,
+									"Partitions_ConcurrentProcess_Maxlimit": 1,
+									"Partitions_ConcurrentProcess_WaitSeconds": 2
 								}
 							}
 						}
