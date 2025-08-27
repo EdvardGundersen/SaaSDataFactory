@@ -1,7 +1,7 @@
 {
 	"name": "Svc_SOSSDB_GetExternalData_CTL",
 	"properties": {
-		"description": "Used for processing SQLImport from GetExternalData",
+		"description": "Used as service-pipeline for processing SQLImport from GetExternalData_CTL",
 		"activities": [
 			{
 				"name": "exec_GetExternalData",
