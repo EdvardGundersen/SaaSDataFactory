@@ -175,6 +175,18 @@
 			},
 			"Tenant_ID": {
 				"type": "string"
+			},
+			"Partitions_ConcurrentProcess_limit": {
+				"type": "int",
+				"defaultValue": 1
+			},
+			"Partitions_ConcurrentProcess_Maxlimit": {
+				"type": "int",
+				"defaultValue": 10
+			},
+			"Partitions_ConcurrentProcess_WaitSeconds": {
+				"type": "int",
+				"defaultValue": 10
 			}
 		},
 		"folder": {
