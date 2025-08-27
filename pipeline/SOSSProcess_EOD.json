@@ -1,5 +1,5 @@
 {
-	"name": "SOSSProcess_FullCube",
+	"name": "SOSSProcess_EOD",
 	"properties": {
 		"description": "This jobs reprocess all SOSS cubes. ",
 		"activities": [
@@ -112,7 +112,7 @@
 		],
 		"concurrency": 1,
 		"folder": {
-			"name": "SOSS EOW Jobs"
+			"name": "SOSS Production"
 		},
 		"annotations": []
 	}

@@ -7,7 +7,7 @@
 		"pipelines": [
 			{
 				"pipelineReference": {
-					"referenceName": "SOSSProcess_FullCube",
+					"referenceName": "SOSSProcess_EOD",
 					"type": "PipelineReference"
 				}
 			}
