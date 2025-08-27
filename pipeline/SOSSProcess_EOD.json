@@ -112,6 +112,43 @@
 						"Shared_ID": "1"
 					}
 				}
+			},
+			{
+				"name": "CleanUp Logs",
+				"description": "This cleanup all logs inn DWH",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.01:00:00",
+					"retry": 1,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[september].[spSept_CleanUp_Logs]",
+					"storedProcedureParameters": {
+						"CallerID": {
+							"value": {
+								"value": "@pipeline().Pipeline",
+								"type": "Expression"
+							},
+							"type": "String"
+						},
+						"JobGUID": {
+							"value": {
+								"value": "@pipeline().RunId",
+								"type": "Expression"
+							},
+							"type": "Guid"
+						}
+					}
+				},
+				"linkedServiceName": {
+					"referenceName": "saas_OperationsDW",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"concurrency": 1,
