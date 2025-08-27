@@ -1,7 +1,7 @@
 {
 	"name": "SOSSProcess_EOD",
 	"properties": {
-		"description": "This jobs reprocess all SOSS cubes. ",
+		"description": "This job Execute AutoRun 1 and  reprocess all SOSS cubes. ",
 		"activities": [
 			{
 				"name": "Find_Active_Tenants",
