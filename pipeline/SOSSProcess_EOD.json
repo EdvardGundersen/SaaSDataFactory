@@ -83,8 +83,9 @@
 										"type": "Expression"
 									},
 									"job_name": "All",
-									"Queuingtype": "All",
+									"Queuingtype": "DIRECT",
 									"retryCount": 1,
+									"WaitForComplete_Minutes": 5,
 									"Partitions_ConcurrentProcess_limit": 1,
 									"Partitions_ConcurrentProcess_Maxlimit": 1,
 									"Partitions_ConcurrentProcess_WaitSeconds": 2
