@@ -20,14 +20,14 @@
 					"storedProcedureParameters": {
 						"CorrelationID": {
 							"value": {
-								"value": "@if(\n  not(empty(pipeline()?.TriggeredByPipelineName)),\n  pipeline()?.TriggeredByPipelineName,\n  pipeline().Pipeline\n)",
+								"value": "@if(\n  not(empty(pipeline()?.TriggeredByPipelineRunId)),\n  pipeline()?.TriggeredByPipelineRunId,\n  pipeline().TriggerId\n)",
 								"type": "Expression"
 							},
 							"type": "Guid"
 						},
 						"CorrelationName": {
 							"value": {
-								"value": "@pipeline()?.TriggeredByPipelineName",
+								"value": "@if(\n  not(empty(pipeline()?.TriggeredByPipelineName)),\n  pipeline()?.TriggeredByPipelineName,\n  pipeline().Pipeline\n)",
 								"type": "Expression"
 							},
 							"type": "String"
