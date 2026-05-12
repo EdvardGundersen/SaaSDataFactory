@@ -80,6 +80,13 @@
 						"UseTruncate": {
 							"value": null,
 							"type": "Boolean"
+						},
+						"SQLDates": {
+							"value": {
+								"value": "@pipeline().parameters.SQLDates",
+								"type": "Expression"
+							},
+							"type": "Int32"
 						}
 					}
 				},
@@ -93,6 +100,9 @@
 			"Shared_ID": {
 				"type": "string",
 				"defaultValue": "N/A"
+			},
+			"SQLDates": {
+				"type": "int"
 			}
 		},
 		"folder": {
