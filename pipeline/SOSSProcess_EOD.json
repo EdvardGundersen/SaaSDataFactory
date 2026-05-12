@@ -8,7 +8,7 @@
 				"type": "Lookup",
 				"dependsOn": [
 					{
-						"activity": "Autorun_1",
+						"activity": "Autorun_9",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -120,7 +120,7 @@
 				"type": "SqlServerStoredProcedure",
 				"dependsOn": [
 					{
-						"activity": "Autorun_1",
+						"activity": "Autorun_9",
 						"dependencyConditions": [
 							"Completed"
 						]
@@ -156,6 +156,33 @@
 				"linkedServiceName": {
 					"referenceName": "saas_OperationsDW",
 					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "Autorun_9",
+				"description": "Kjører alle SQLImports som har AutoRun 9",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "Autorun_1",
+						"dependencyConditions": [
+							"Completed"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "Svc_SOSSDB_GetExternalData_CTL",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"Shared_ID": "9"
+					}
 				}
 			}
 		],
