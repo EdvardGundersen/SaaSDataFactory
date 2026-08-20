@@ -1,0 +1,10 @@
+{
+	"name": "SOSSProcess_CustomerFeedback_Online",
+	"properties": {
+		"description": "Denne prosessen kjøres under dagen for å laste opp CustomerFeedback. ",
+		"folder": {
+			"name": "SOSS Production"
+		},
+		"annotations": []
+	}
+}
