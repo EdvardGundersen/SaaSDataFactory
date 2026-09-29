@@ -1,0 +1,38 @@
+{
+	"name": "Svc_SOSSDB_DataUpdated_Process",
+	"properties": {
+		"description": "Denne kjører procedyren for processering etter at DataUpdated er gjennomført. ",
+		"activities": [
+			{
+				"name": "spSee_DataUpdated_Process",
+				"type": "SqlServerStoredProcedure",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.00:20:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"storedProcedureName": "[SeeSharedSys].[spSee_DataUpdated_Control_Process]"
+				},
+				"linkedServiceName": {
+					"referenceName": "saas_OperationsDW",
+					"type": "LinkedServiceReference"
+				}
+			}
+		],
+		"parameters": {
+			"SystemSchema": {
+				"type": "string",
+				"defaultValue": "N/A"
+			}
+		},
+		"folder": {
+			"name": "SOSS Service Pipelines"
+		},
+		"annotations": []
+	}
+}
