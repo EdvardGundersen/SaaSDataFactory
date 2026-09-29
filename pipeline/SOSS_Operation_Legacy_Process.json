@@ -1,0 +1,31 @@
+{
+	"name": "SOSS_Operation_Legacy_Process",
+	"properties": {
+		"description": "Denne kjører gammel Operation prosessering, da denne timer ut normalt. ",
+		"activities": [
+			{
+				"name": "exec DataUpdated_Process",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "Svc_SOSSDB_DataUpdated_Process",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"SystemSchema": "Operations"
+					}
+				}
+			}
+		],
+		"folder": {
+			"name": "SOSS Production"
+		},
+		"annotations": []
+	}
+}
