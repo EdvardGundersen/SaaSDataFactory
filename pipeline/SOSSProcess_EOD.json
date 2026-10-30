@@ -26,7 +26,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select Distinct concat('Seebrite',TenantID) DatabaseName from operations.TasksFact_L0 (nolock) where TenantID is not null",
+							"value": "select Distinct concat('Seebrite',TenantId) DatabaseName from [authorization].[Organization] (nolock) where TenantId is not null",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
