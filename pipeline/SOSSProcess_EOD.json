@@ -25,12 +25,24 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": {
-							"value": "select Distinct concat('Seebrite',TenantId) DatabaseName from [authorization].[Organization] (nolock) where TenantId is not null",
-							"type": "Expression"
+						"sqlReaderStoredProcedureName": "[SeeSharedSys].[spSee_FindAzureTabularDatabases]",
+						"storedProcedureParameters": {
+							"CorrelationID": {
+								"type": "Guid",
+								"value": {
+									"value": "@pipeline().RunId",
+									"type": "Expression"
+								}
+							},
+							"COrrelationName": {
+								"type": "String",
+								"value": {
+									"value": "@pipeline().Pipeline",
+									"type": "Expression"
+								}
+							}
 						},
-						"queryTimeout": "02:00:00",
-						"isolationLevel": "ReadCommitted",
+						"queryTimeout": "00:10:00",
 						"partitionOption": "None"
 					},
 					"dataset": {
